@@ -1,4 +1,6 @@
-package com.CMSS;
+package Pizza;
+
+import com.CMSS.OrderItem;
 
 import java.math.BigDecimal;
 

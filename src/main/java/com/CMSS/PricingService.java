@@ -1,5 +1,7 @@
 package com.CMSS;
 
+import Pizza.Pizza;
+
 public class PricingService {
 
     public double getPrice(OrderItem item) {
