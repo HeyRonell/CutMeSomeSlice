@@ -1,5 +1,5 @@
 package com.CMSS;
 
-public class OrderItem {
+public interface OrderItem {
     String getDescription();
 }
