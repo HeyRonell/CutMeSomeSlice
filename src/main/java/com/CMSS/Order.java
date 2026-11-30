@@ -16,6 +16,7 @@ public class Order {
         items.add(item);
     }
 
+//    Grabs total for each item within the items list.
     public BigDecimal getTotal() {
         BigDecimal total = BigDecimal.ZERO;
 
