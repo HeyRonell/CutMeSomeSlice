@@ -1,18 +1,27 @@
 package com.CMSS;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 public class Order {
 
-    private List<OrderItem> items = new ArrayList<>();
+    private List<OrderItem> items;
+
+    public Order() {
+        this.items = new ArrayList<>();
+    }
 
     public void addItem(OrderItem item) {
+
         items.add(item);
     }
 
-    public void displayOrder() {
+    public BigDecimal getTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+
         for (OrderItem item : items) {
-            System.out.println(item.getDescription());
+            total = total.add(item.getPrice());
         }
+        return total;
     }
 }
