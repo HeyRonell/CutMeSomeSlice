@@ -1,4 +1,6 @@
-package com.CMSS;
+package GarlicKnots;
+
+import com.CMSS.OrderItem;
 
 import java.math.BigDecimal;
 

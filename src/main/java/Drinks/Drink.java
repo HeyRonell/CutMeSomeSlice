@@ -1,4 +1,6 @@
-package com.CMSS;
+package Drinks;
+
+import com.CMSS.OrderItem;
 
 import java.math.BigDecimal;
 
