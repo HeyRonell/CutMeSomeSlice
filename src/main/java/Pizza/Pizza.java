@@ -18,6 +18,7 @@ public class Pizza implements OrderItem {
     private List<Sauce> sauces;
     private List<Side> sides;
 
+//    Constructor for Pizza and checking if size and crust type is not null.
     public Pizza(PizzaSize size,
                  CrustType crustType,
                  boolean stuffedCrust,
@@ -25,14 +26,25 @@ public class Pizza implements OrderItem {
                  List<Sauce> sauces,
                  List<Side> sides) {
 
+        if (size == null) {
+            throw new IllegalArgumentException("Please specify a size");
+        }
+
+        if (crustType == null) {
+            throw new IllegalArgumentException("CrustType must be specified");
+        }
+
         this.size = size;
         this.crustType = crustType;
         this.stuffedCrust = stuffedCrust;
         this.toppings = toppings == null ? new ArrayList<>() : new ArrayList<>(toppings);
         this.sauces = sauces == null ? new ArrayList<>() : new ArrayList<>(sauces);
         this.sides = sides == null ? new ArrayList<>() : new ArrayList<>(sides);
-    }
+    } //IMPORTANT Added Ternary operator ? to check for a list. if returned null, it will make
+      // a new empty list.
 
+
+//    Getters below
     @Override
     public String getDescription() {
 
@@ -71,5 +83,31 @@ public class Pizza implements OrderItem {
             case REGULAR -> BigDecimal.ZERO;
         };
     }
+    public PizzaSize getSize() {
+        return size;
+    }
+
+    public CrustType getCrustType() {
+        return crustType;
+    }
+
+    public boolean isStuffedCrust() {
+        return stuffedCrust;
+    }
+
+//    Grabbing Lists for the following items.
+    public List<ToppingSelection> getToppings() {
+        return new ArrayList<>(toppings);
+    }
+
+    public List<Sauce> getSauces() {
+        return new ArrayList<>(sauces);
+    }
+
+    public List<Side> getSides() {
+        return new ArrayList<>(sides);
+    }
 
 }
+
+

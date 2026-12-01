@@ -5,5 +5,6 @@ public enum Sauce {
     ALFREDO,
     PESTO,
     BBQ,
-    BUFFALO
+    BUFFALO,
+    OLIVE_OIL
 }
