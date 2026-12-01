@@ -1,5 +1,7 @@
 package Pizza;
 
+import Pizza.Toppings.ToppingCategory;
+import Pizza.Toppings.ToppingSelection;
 import com.CMSS.OrderItem;
 
 import java.math.BigDecimal;
@@ -23,27 +25,35 @@ public class Pizza implements OrderItem {
 
     @Override
     public BigDecimal getPrice() {
-        //Pizza pricing logic here
-        return BigDecimal.ZERO;
+        BigDecimal total = getBasePrice();
+
+        for ( ToppingSelection selection : toppings) {
+            total = total.add(getToppingPrice(selection));
+        }
+        return total;
     }
 
     public BigDecimal getBasePrice() {
-
-        switch (size) {
-            case PERSONAL:
-                return new BigDecimal("8.50");
-
-            case MEDIUM:
-                return new BigDecimal("12.00");
-
-            case LARGE:
-                return new BigDecimal("16.50");
-
-            default:
-                throw new IllegalStateException("We dont have this pizza size.");
-
-        }
+        return size.getBasePrice();
     }
 
+    private BigDecimal getToppingPrice(ToppingSelection selection) {
+
+        ToppingCategory category = selection.getTopping().getCategory();
+
+        int quantity = selection.getQuantity();
+
+        int extraPortions = Math.max(0, quantity - 1);
+
+        return switch(category) {
+            case MEAT -> size.getMeatPrice()
+                    .add(size.getExtraMeatPrice()
+                            .multiply(BigDecimal.valueOf(extraPortions)));
+            case CHEESE -> size.getCheesePrice()
+                    .add(size.getExtraCheesePrice()
+                            .multiply(BigDecimal.valueOf(extraPortions)));
+            case REGULAR -> BigDecimal.ZERO;
+        };
+    }
 
 }

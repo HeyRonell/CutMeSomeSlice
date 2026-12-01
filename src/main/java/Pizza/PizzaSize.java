@@ -26,6 +26,8 @@ public enum PizzaSize {
             new BigDecimal("0.90")
     );
 
+//    Making these final so they cant be changed.
+//    Also making this in the order of our enums above to match the pricing for each pricing.
     private final BigDecimal basePrice;
     private final BigDecimal meatPrice;
     private final BigDecimal extraMeatPrice;
@@ -57,11 +59,11 @@ public enum PizzaSize {
         return extraMeatPrice;
     }
 
-    public BigDecimal getExtraCheesePrice() {
-        return extraCheesePrice;
-    }
-
     public BigDecimal getCheesePrice() {
         return cheesePrice;
+    }
+
+    public BigDecimal getExtraCheesePrice() {
+        return extraCheesePrice;
     }
 }
