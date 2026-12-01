@@ -4,20 +4,15 @@ import Drinks.Drink;
 import GarlicKnots.GarlicKnots;
 import Pizza.Pizza;
 
+import java.math.BigDecimal;
+
 public class PricingService {
 
-    public double getPrice(OrderItem item) {
-        if (item instanceof Pizza) {
-            return 8.50;
-        }
-
-        if (item instanceof Drink) {
-            return 2.00;
-        }
-
-        if (item instanceof GarlicKnots) {
-            return 1.50;
-        }
-        return 0.0;
+    public BigDecimal getPizzaBasePrice(PizzaSize size) {
+        return switch(size) {
+            case PERSONAL -> new BigDecimal("0.50");
+            case MEDIUM -> new BigDecimal("12.00");
+            case LARGE -> new BigDecimal("16.50");
+        };
     }
 }

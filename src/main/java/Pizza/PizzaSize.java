@@ -1,7 +1,67 @@
 package Pizza;
 
+import java.math.BigDecimal;
+
+// Setting up the enum for pizza size values
+
 public enum PizzaSize {
-    PERSONAL,
-    MEDIUM,
-    LARGE
+    PERSONAL(new BigDecimal("8.50"),
+            new BigDecimal("1.00"),
+            new BigDecimal("0.50"),
+            new BigDecimal("0.75"),
+            new BigDecimal("0.30")
+    ),
+
+    MEDIUM(new BigDecimal("12.00"),
+            new BigDecimal("2.00"),
+            new BigDecimal("1.00"),
+            new BigDecimal("1.50"),
+            new BigDecimal("0.60")
+    ),
+
+    LARGE(new BigDecimal("16.50"),
+            new BigDecimal("3.00"),
+            new BigDecimal("1.50"),
+            new BigDecimal("2.25"),
+            new BigDecimal("0.90")
+    );
+
+    private final BigDecimal basePrice;
+    private final BigDecimal meatPrice;
+    private final BigDecimal extraMeatPrice;
+    private final BigDecimal cheesePrice;
+    private final BigDecimal extraCheesePrice;
+
+    PizzaSize(BigDecimal basePrice,
+              BigDecimal meatPrice,
+              BigDecimal extraMeatPrice,
+              BigDecimal cheesePrice,
+              BigDecimal extraCheesePrice
+    ) {
+        this.basePrice = basePrice;
+        this.meatPrice = meatPrice;
+        this.extraMeatPrice = extraMeatPrice;
+        this.cheesePrice = cheesePrice;
+        this.extraCheesePrice = extraCheesePrice;
+    }
+
+    public BigDecimal getBasePrice() {
+        return basePrice;
+    }
+
+    public BigDecimal getMeatPrice() {
+        return meatPrice;
+    }
+
+    public BigDecimal getExtraMeatPrice() {
+        return extraMeatPrice;
+    }
+
+    public BigDecimal getExtraCheesePrice() {
+        return extraCheesePrice;
+    }
+
+    public BigDecimal getCheesePrice() {
+        return cheesePrice;
+    }
 }
