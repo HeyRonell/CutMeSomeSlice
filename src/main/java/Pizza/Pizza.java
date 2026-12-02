@@ -11,6 +11,7 @@ import Ordering.OrderItem;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Pizza implements OrderItem {
 
@@ -49,10 +50,43 @@ public class Pizza implements OrderItem {
 
 
 //    Getters below
+//    The getDescription will now append the items pertaining to the pizza customization
+//    We also added Stuffed Crust in the if statement to see if the condition is true to append.
+//    Our use of Streams here is to
     @Override
     public String getDescription() {
 
-        return "Custom Pizza";
+        StringBuilder description = new StringBuilder();
+
+        description.append(size.name())
+                .append(" Pizza\n");
+
+        description.append("Crust: ")
+                .append(crustType.name())
+                .append("\n");
+
+        if (stuffedCrust) {
+            description.append("Stuffed Crust\n");
+        }
+
+        String toppingDescription = toppings.stream()
+                .map(selection -> {
+                    String name = selection.getTopping().name();
+
+                    if (selection.getQuantity() > 1) {
+                        name += " x " + selection.getQuantity();
+                    }
+
+                    return "- " + name;
+                })
+                .collect(Collectors.joining("\n"));
+
+        description.append("Toppings:\n")
+                .append(toppingDescription)
+                .append("\n");
+
+        return description.toString();
+
     }
 
     @Override
