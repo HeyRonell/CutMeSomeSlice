@@ -1,23 +1,36 @@
 package Drinks;
 
-import com.CMSS.OrderItem;
+import Ordering.OrderItem;
 
 import java.math.BigDecimal;
 
 public class Drink implements OrderItem {
 
-    private DrinkSize size;
-    private String flavor;
+    private final DrinkSize size;
+    private final Flavors flavor;
+
+    public Drink(DrinkSize size, Flavors flavor) {
+
+        if(size == null) {
+            throw new IllegalArgumentException("Must choose drink size");
+        }
+
+        if(flavor == null) {
+            throw new IllegalArgumentException("Must choose flavor");
+        }
+
+        this.size = size;
+        this.flavor = flavor;
+    }
 
     @Override
     public String getDescription() {
-        return "Drink Item taken";
+        return size.name() + " " + flavor.name();
 
     }
 
     @Override
     public BigDecimal getPrice() {
-        // pricing logic just for drinks
-        return BigDecimal.ZERO;
+        return size.getPrice();
     }
 }

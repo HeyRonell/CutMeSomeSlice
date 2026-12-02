@@ -1,9 +1,10 @@
-package Pizza;
+package Pizza.BaseOptions;
 
 public enum Sauce {
     MARINARA,
     ALFREDO,
     PESTO,
     BBQ,
-    BUFFALO
+    BUFFALO,
+    OLIVE_OIL
 }
