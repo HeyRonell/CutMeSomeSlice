@@ -1,12 +1,13 @@
 package Ordering;
 
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Order {
 
     private final List<OrderItem> items; //this is so the list cannot be reassigned after made.
-    private OrderStatus status =  OrderStatus.OPEN;
+    private OrderStatus status =  OrderStatus.OPEN; // starting our order status as open.
 
     public void cancel() { // this will prevent any attempt to cancel orders that aren't open.
         ensureOrderIsOpen();
@@ -14,7 +15,7 @@ public class Order {
     }
 
     public void complete() {
-        ensureOrderIsOpen();
+        ensureOrderIsOpen(); //quick check to see if we can complete.
         if (isEmpty()) {
             throw new IllegalStateException(
                     "Cannot complete an empty order."
@@ -24,7 +25,7 @@ public class Order {
     }
 
     private void ensureOrderIsOpen() {
-        if (status != OrderStatus.OPEN) {
+        if (status != OrderStatus.OPEN) { // using this to protect orders that shouldn't be modified.
             throw new IllegalStateException("This order can no longer be modified.");
         }
     }
@@ -58,6 +59,7 @@ public class Order {
 
 
 //    Grabs total for each item within the items list.
+//    Keeping this to order status can be any so we can still retrieve totals.
     public BigDecimal getTotal() {
 
         BigDecimal total = BigDecimal.ZERO;
