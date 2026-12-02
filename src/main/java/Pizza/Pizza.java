@@ -1,5 +1,9 @@
 package Pizza;
 
+import Pizza.BaseOptions.CrustType;
+import Pizza.BaseOptions.PizzaSize;
+import Pizza.BaseOptions.Sauce;
+import Pizza.BaseOptions.Side;
 import Pizza.Toppings.ToppingCategory;
 import Pizza.Toppings.ToppingSelection;
 import Ordering.OrderItem;

@@ -1,4 +1,4 @@
-package Pizza;
+package Pizza.BaseOptions;
 
 public enum Sauce {
     MARINARA,

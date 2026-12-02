@@ -1,4 +1,4 @@
-package Pizza;
+package Pizza.BaseOptions;
 
 import java.math.BigDecimal;
 
