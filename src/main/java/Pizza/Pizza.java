@@ -52,7 +52,8 @@ public class Pizza implements OrderItem {
 //    Getters below
 //    The getDescription will now append the items pertaining to the pizza customization
 //    We also added Stuffed Crust in the if statement to see if the condition is true to append.
-//    Our use of Streams here is to
+//    Our use of Streams here is to collect each topping and provide quantity numbers to any that have
+//    more than one.
     @Override
     public String getDescription() {
 
