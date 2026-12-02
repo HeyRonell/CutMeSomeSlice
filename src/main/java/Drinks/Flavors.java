@@ -1,11 +1,11 @@
 package Drinks;
 
 public enum Flavors {
-    SPRITE,
     COKE,
+    DIET_COKE,
+    LEMON_TIME,
     ROOT_BEER,
-    SLURPIN_ME_GRAPE,
-    ORAGNE_CREAMSICLE,
-    FANTA,
-    APPLE_BLOOM
+    ORANGE_CREAMSICLE,
+    APPLE_BLOOM,
+    STRAWMANGO
 }
