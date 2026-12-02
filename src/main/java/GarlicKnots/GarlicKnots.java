@@ -6,17 +6,26 @@ import java.math.BigDecimal;
 
 public class GarlicKnots implements OrderItem {
 
-    private int quantity;
+    private final KnotsSize size;
+
+    public GarlicKnots(KnotsSize size) {
+
+        if (size == null) {
+            throw new IllegalArgumentException(
+                    "Please choose a Garlic Knots serving size."
+            );
+        }
+
+        this.size = size;
+    }
 
     @Override
     public String getDescription() {
-
-        return "Knotted up";
+        return size.name() + "Knotted up";
     }
 
     @Override
     public BigDecimal getPrice() {
-        //Change this to match Garlic Knots
-        return BigDecimal KnotsSize.getPrice();
+        return size.getPrice();
     }
 }
