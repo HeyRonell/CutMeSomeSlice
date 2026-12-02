@@ -17,6 +17,6 @@ public class GarlicKnots implements OrderItem {
     @Override
     public BigDecimal getPrice() {
         //Change this to match Garlic Knots
-        return BigDecimal.ZERO;
+        return BigDecimal KnotsSize.getPrice();
     }
 }
