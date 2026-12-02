@@ -2,7 +2,7 @@ package Pizza;
 
 import Pizza.Toppings.ToppingCategory;
 import Pizza.Toppings.ToppingSelection;
-import com.CMSS.OrderItem;
+import Ordering.OrderItem;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
