@@ -21,7 +21,7 @@ public class GarlicKnots implements OrderItem {
 
     @Override
     public String getDescription() {
-        return size.name() + "Knotted up";
+        return size.name() + " Knotted up";
     }
 
     @Override
