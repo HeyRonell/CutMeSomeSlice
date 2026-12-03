@@ -7,11 +7,17 @@ import Ordering.OrderDescriptionFormatter;
 import Ordering.OrderItem;
 import Ordering.OrderStatus;
 import Pizza.Pizza;
+import com.CMSS.ReceiptService;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Scanner;
 
 public class OrderMenu {
+    private final ReceiptService receiptService = new ReceiptService();
+
+
     public void displayMenu(Order order, Scanner read) {
         boolean ordering = true;
         do {
@@ -121,8 +127,17 @@ public class OrderMenu {
         String confirmation = read.nextLine().trim();
 
         if (confirmation.equalsIgnoreCase("Y")) {
-            order.complete();
+            order.complete(); //changes our status to be complete
             System.out.println("Order has been completed. Thank you for your purchase!");
+
+            try {
+                Path receiptPath = receiptService.createReceipt(order);
+                System.out.println("Receipts saved to: " + receiptPath);
+            } catch (IOException e) {
+                System.out.println(
+                        "The order was completed, but we could not be saved."
+                );
+            }
         } else if (confirmation.equalsIgnoreCase("N")) {
             System.out.println("Checkout cancelled. You can continue ordering.");
         } else  {
