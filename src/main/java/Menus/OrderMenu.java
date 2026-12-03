@@ -3,8 +3,12 @@ package Menus;
 import Drinks.Drink;
 import GarlicKnots.GarlicKnots;
 import Ordering.Order;
+import Ordering.OrderDescriptionFormatter;
+import Ordering.OrderItem;
+import Ordering.OrderStatus;
 import Pizza.Pizza;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class OrderMenu {
@@ -25,7 +29,12 @@ public class OrderMenu {
                 case "1" -> addPizza(order, read);
                 case "2" -> addDrink(order, read);
                 case "3" -> addKnots(order, read);
-                case "4" -> System.out.println("Checkout");
+                case "4" -> {
+                    checkout(order, read);
+                    if (order.getStatus() == OrderStatus.COMPLETED) {
+                        ordering = false;
+                    }
+                }
                 case "5" -> {
                     order.cancel();
                     ordering = false;
@@ -78,4 +87,49 @@ public class OrderMenu {
             System.out.println("===============================");
         }
     }
+
+    private void displayOrderSummary(Order order) {
+        System.out.println("\n===== Order Summary =====");
+
+        List<OrderItem>  items = order.getItems();
+        OrderDescriptionFormatter formatter = new OrderDescriptionFormatter();
+
+        if (items.isEmpty()) {
+            System.out.println("No items have been added!");
+        } else  {
+            for (int i = items.size() - 1; i >= 0; i--) {
+                System.out.println(items.get(i).getDescription());
+                System.out.println("-----------------------------");
+
+            }
+        }
+
+        System.out.println("Order Total: $" + order.getTotal());
+        System.out.println("===================================");
+    }
+
+    private void checkout(Order order, Scanner read) {
+
+        if (order.isEmpty()) {
+            System.out.println("Your order is empty. Please add an item before checkout.");
+            return;
+        }
+
+        displayOrderSummary(order);
+
+        System.out.println("Would you like to complete this order? Y/N");
+        String confirmation = read.nextLine().trim();
+
+        if (confirmation.equalsIgnoreCase("Y")) {
+            order.complete();
+            System.out.println("Order has been completed. Thank you for your purchase!");
+        } else if (confirmation.equalsIgnoreCase("N")) {
+            System.out.println("Checkout cancelled. You can continue ordering.");
+        } else  {
+            System.out.println("Invalid input. Returning to the menu.");
+        }
+
+
+    }
 }
+

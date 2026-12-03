@@ -1,10 +1,10 @@
 package Ordering;
 
-import Pizza.Pizza;
-
 public class OrderDescriptionFormatter {
 
     public String formatItem(OrderItem item) {
-        return item.getDescription();
+        return item.getDescription()
+                + "\nPrice: $"
+                + item.getPrice().toPlainString();
     }
 }
