@@ -38,28 +38,22 @@ public class DrinkMenu {
 
 //        Have the user choose Flavor
 
-        List<Flavors> flavor = new ArrayList<>();
+        Flavors flavor = null;
 
         boolean addingFlavor = true;
 
-        while (addingFlavor) {
+        while (flavor == null) {
             System.out.println("==== Flavor Selection ====");
 
             Flavors[] availableFlavors = Flavors.values(); // retrieve all flavor enums
 
             for (int i = 0; i < availableFlavors.length; i++) {
-                System.out.println("Flavor: " + availableFlavors[i].name());
+                System.out.println((i + 1) + ". " + availableFlavors[i].name());
             }
 
-            System.out.println("0. Done.");
             System.out.println("Choose your beverage flavor: ");
 
             String flavorChoice = read.nextLine();
-
-            if (flavorChoice.equals("0")) {
-                addingFlavor = false;
-                continue;
-            }
 
             int selection;
 
@@ -67,18 +61,12 @@ public class DrinkMenu {
                 selection = Integer.parseInt(flavorChoice);
             } catch (NumberFormatException e) {
                 System.out.println("Please input a valid number.");
+                continue;
             }
 
-            Drink selectedFlavor = availableFlavors(selection - 1);
-
-            flavor.add(selectedFlavor);
-
-            System.out.println(selectedFlavor.name() + " added.");
-
-
+            flavor = availableFlavors[selection - 1];
 
         }
-
 
         return new Drink(size, flavor);
     }

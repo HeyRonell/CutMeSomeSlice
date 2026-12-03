@@ -1,6 +1,7 @@
 package Menus;
 
 import Drinks.Drink;
+import GarlicKnots.GarlicKnots;
 import Ordering.Order;
 import Pizza.Pizza;
 
@@ -23,7 +24,7 @@ public class OrderMenu {
             switch (choice) {
                 case "1" -> addPizza(order, read);
                 case "2" -> addDrink(order, read);
-                case "3" -> System.out.println("Garlic Knots");
+                case "3" -> addKnots(order, read);
                 case "4" -> System.out.println("Checkout");
                 case "5" -> {
                     order.cancel();
@@ -52,5 +53,29 @@ public class OrderMenu {
     private void addDrink(Order order, Scanner read) {
         DrinkMenu drinkMenu = new DrinkMenu();
         Drink drink = drinkMenu.displayMenu(read);
+
+        if (drink != null) {
+            order.addItem(drink);
+            System.out.println("Your drink has been added!");
+            System.out.println("-------------------------------");
+            System.out.println(drink.getDescription());
+            System.out.println("Your drink cost: $" + drink.getPrice());
+            System.out.println("==============================");
+        }
+    }
+
+    private void addKnots(Order order, Scanner read) {
+        KnotsMenu knotsMenu = new KnotsMenu();
+        GarlicKnots knots = knotsMenu.displayMenu(read);
+
+        if (knots != null) {
+            order.addItem(knots);
+            System.out.println("Your knots has been added!");
+            System.out.println("-------------------------------");
+            System.out.println(knots.getDescription());
+            System.out.println("==============================");
+            System.out.println("Your knots cost: $" + knots.getPrice());
+            System.out.println("===============================");
+        }
     }
 }
