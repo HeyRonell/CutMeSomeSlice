@@ -1,5 +1,6 @@
 package Menus;
 
+import Drinks.Drink;
 import Ordering.Order;
 import Pizza.Pizza;
 
@@ -21,7 +22,7 @@ public class OrderMenu {
 
             switch (choice) {
                 case "1" -> addPizza(order, read);
-                case "2" -> System.out.println("Drink");
+                case "2" -> addDrink(order, read);
                 case "3" -> System.out.println("Garlic Knots");
                 case "4" -> System.out.println("Checkout");
                 case "5" -> {
@@ -39,7 +40,17 @@ public class OrderMenu {
 
         if (pizza != null) {
             order.addItem(pizza);
-            System.out.println("Your pizza has been added.");
+            System.out.println("Your pizza has been added!");
+            System.out.println("------------------------------");
+            System.out.println(pizza.getDescription());
+            System.out.println("===============================");
+            System.out.println("Your pizza cost: $" + pizza.getPrice());
+            System.out.println("================================");
         }
+    }
+
+    private void addDrink(Order order, Scanner read) {
+        DrinkMenu drinkMenu = new DrinkMenu();
+        Drink drink = drinkMenu.displayMenu(read);
     }
 }
