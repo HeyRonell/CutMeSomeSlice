@@ -62,11 +62,8 @@ public class Order {
 //    Keeping this to order status can be any so we can still retrieve totals.
     public BigDecimal getTotal() {
 
-        BigDecimal total = BigDecimal.ZERO;
-
-        for (OrderItem item : items) {
-            total = total.add(item.getPrice());
-        }
-        return total;
+        return items.stream()
+                .map(OrderItem::getPrice)//Transforms each item into its price
+                .reduce(BigDecimal.ZERO, BigDecimal::add); //adds all prices together starting from .ZERO
     }
 }

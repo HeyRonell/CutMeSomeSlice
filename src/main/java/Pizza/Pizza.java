@@ -11,16 +11,17 @@ import Ordering.OrderItem;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Pizza implements OrderItem {
 
-    private PizzaSize size;
-    private CrustType crustType;
-    private boolean stuffedCrust;
+    private final PizzaSize size;
+    private final CrustType crustType;
+    private final boolean stuffedCrust;
 
-    private List<ToppingSelection> toppings;
-    private List<Sauce> sauces;
-    private List<Side> sides;
+    private final List<ToppingSelection> toppings;
+    private final List<Sauce> sauces;
+    private final List<Side> sides;
 
 //    Constructor for Pizza and checking if size and crust type is not null.
     public Pizza(PizzaSize size,
@@ -49,10 +50,82 @@ public class Pizza implements OrderItem {
 
 
 //    Getters below
+//    The getDescription will now append the items pertaining to the pizza customization
+//    We also added Stuffed Crust in the if statement to see if the condition is true to append.
+//    Our use of Streams here is to collect each topping and provide quantity numbers to any that have
+//    more than one.
     @Override
     public String getDescription() {
 
-        return "Custom Pizza";
+        StringBuilder description = new StringBuilder(); // making a stringbuilder to print out the lists.
+
+        description.append(size.name()) // sizing added to the order list.
+                .append(" Pizza\n");
+
+        description.append("Crust: ") // this will check for crust type and add to the list to print
+                .append(crustType.name())
+                .append("\n");
+
+        if (stuffedCrust) { // checking for stuffed crust
+            description.append("Stuffed Crust\n");
+        }
+
+        // Checking for regular toppings to put in a category.
+        String regularToppings = toppings.stream()
+                .filter(selection ->
+                        selection.getTopping().getCategory() == ToppingCategory.REGULAR)
+                .map(selection -> {
+                    String name = selection.getTopping().name();
+                    if (selection.getQuantity() > 1) {
+                        name += " x " + selection.getQuantity();
+                    }
+                    return name;
+                })
+                .collect(Collectors.joining(", ")); //.joining is to combine them all into one string
+
+        description.append("Regular Toppings: ")
+                .append(regularToppings.isEmpty() ? "None" : regularToppings)
+                .append("\n"); // if ternary condition is true, print "None" otherwise print all regular toppings.
+
+        //Checking for Premium toppings to put in its own category
+        String premiumToppings = toppings.stream()
+                .filter(selection ->
+                        selection.getTopping().getCategory() != ToppingCategory.REGULAR)
+                .map(selection -> {
+                    String name = selection.getTopping().name();
+
+                    if (selection.getQuantity() > 1) {
+                        name += " x " + selection.getQuantity(); //This is to show how many portions if the quantity is more than 1
+                    }
+
+                    return name;
+                })
+                .collect(Collectors.joining(", ")); // collecting all the applicable items.
+//      Creating a list of Premium toppings here.
+        description.append("Premium Toppings: ")
+                .append(premiumToppings.isEmpty() ? "None" : premiumToppings) //Ternary operator checks if there are any Premium toppings
+                .append("\n"); // if isEmpty is true, "None" will show. Otherwise, print the toppings the user selects
+
+//        Creating a sauce list below.
+        String sauceDescription = sauces.stream()
+                .map(Sauce::name)// only converting the enum to the name so Lambda logic is not needed here.
+                .collect(Collectors.joining(", "));
+
+        description.append("Sauces: ")
+                .append(sauceDescription.isEmpty() ? "None" : sauceDescription)
+                .append("\n");
+
+//        Creating a sides list below.
+        String sideDescription = sides.stream()
+                .map(Side::name)
+                .collect(Collectors.joining(", "));
+
+        description.append("Sides: ")
+                .append(sideDescription.isEmpty() ? "None" : sideDescription)
+                .append("\n");
+
+        return description.toString();
+
     }
 
     @Override
