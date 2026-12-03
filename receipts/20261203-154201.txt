@@ -1,0 +1,22 @@
+CutMeSomeSlice
+------------------------
+
+MEDIUM Pizza
+Crust: REGULAR
+Regular Toppings: None
+Premium Toppings: None
+Sauces: None
+Sides: None
+
+Price: $12.00
+
+LARGE LEMON_TIME
+Price: $3.00
+
+MEDIUM Garlic Knots
+Price: $2.50
+
+------------------------
+Your total is: $17.50
+------------------------
+Thank you for your order!

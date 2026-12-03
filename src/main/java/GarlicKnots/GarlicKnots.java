@@ -6,9 +6,9 @@ import java.math.BigDecimal;
 
 public class GarlicKnots implements OrderItem {
 
-    private final KnotsSize size;
+    private final GarlicKnotsSize size;
 
-    public GarlicKnots(KnotsSize size) {
+    public GarlicKnots(GarlicKnotsSize size) {
 
         if (size == null) {
             throw new IllegalArgumentException(
@@ -21,7 +21,7 @@ public class GarlicKnots implements OrderItem {
 
     @Override
     public String getDescription() {
-        return size.name() + "Knotted up";
+        return size.name() + " Garlic Knots";
     }
 
     @Override

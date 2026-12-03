@@ -1,0 +1,23 @@
+CutMeSomeSlice
+------------------------
+
+LARGE Pizza
+Crust: REGULAR
+Stuffed Crust
+Regular Toppings: SPINACH x 6
+Premium Toppings: PEPPERONI x 6, HAM x 3
+Sauces: ALFREDO, PESTO
+Sides: RED_PEPPER, PARMESAN
+
+Price: $33.00
+
+LARGE LEMON_TIME
+Price: $3.00
+
+LARGE Knots
+Price: $3.50
+
+------------------------
+Your total is: 39.50
+------------------------
+Thank you for your order!

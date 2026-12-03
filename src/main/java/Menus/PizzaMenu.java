@@ -1,6 +1,5 @@
 package Menus;
 
-import Ordering.Order;
 import Pizza.BaseOptions.CrustType;
 import Pizza.BaseOptions.PizzaSize;
 import Pizza.BaseOptions.Sauce;

@@ -1,5 +1,5 @@
 
-package Receipts;
+package ReceiptService;
 
 import Ordering.Order;
 import Ordering.OrderDescriptionFormatter;
@@ -62,7 +62,7 @@ public class ReceiptService {
 
             writer.write("------------------------");
             writer.newLine();
-            writer.write("Your total is: " + order.getTotal());
+            writer.write("Your total is: $" + order.getTotal());
             writer.newLine();
             writer.write("------------------------");
             writer.newLine();
