@@ -61,7 +61,6 @@ public class DrinkMenu {
                 continue;
             }
 
-
             int selection;
 
             try {
@@ -73,6 +72,8 @@ public class DrinkMenu {
             Drink selectedFlavor = availableFlavors(selection - 1);
 
             flavor.add(selectedFlavor);
+
+            System.out.println(selectedFlavor.name() + " added.");
 
 
 
