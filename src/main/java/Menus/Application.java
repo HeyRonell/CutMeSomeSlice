@@ -24,7 +24,7 @@ public class Application {
             switch (choice) {
                 case "1" -> {
                     Order order = new Order(); // making new order object before passing it
-                    OrderMenu orderMenu = new OrderMenu(); // making new ordermenu to pass inside.
+                    OrderMenu orderMenu = new OrderMenu(); // making new order menu to pass inside.
                     orderMenu.displayMenu(order, read);
                 }
                 case "2" -> {
