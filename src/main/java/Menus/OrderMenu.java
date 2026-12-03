@@ -7,7 +7,7 @@ import Ordering.OrderDescriptionFormatter;
 import Ordering.OrderItem;
 import Ordering.OrderStatus;
 import Pizza.Pizza;
-import com.CMSS.ReceiptService;
+import Receipts.ReceiptService;
 
 import java.io.IOException;
 import java.nio.file.Path;
