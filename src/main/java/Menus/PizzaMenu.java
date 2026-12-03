@@ -91,6 +91,8 @@ public class PizzaMenu {
             }
         }
 
+        // Adding toppings onto the pizza.
+
         List<ToppingSelection> toppings = new ArrayList<>();
         List<Topping> selectedToppings = new ArrayList<>();
 
@@ -164,6 +166,104 @@ public class PizzaMenu {
                 System.out.println(selectedTopping.name() + " added!");
             }
         }
+//        This marks the end of the topping selection loop.
+
+//        Adding Sauce selection next.
+
+        List<Sauce> sauces = new ArrayList<>();
+
+        boolean addingSauce = true;
+
+        while (addingSauce) {
+            System.out.println("\n=== Sauces ===");
+
+            Sauce[] availableSauces = Sauce.values(); // this retrieves all sauces in the enums.
+
+            for (int i = 0; i < availableSauces.length; i++) {
+                System.out.println("Sauce " + availableSauces[i].name());
+            }
+
+            System.out.println("0. Done");
+            System.out.println("Choose a sauce: ");
+
+            String sauceChoice = read.nextLine();
+
+//            Now checking to see if the user is done selecting the sauce.
+            if (sauceChoice.equals("0")) {
+                addingSauce = false;
+                continue;
+            }
+
+            int selection;
+
+            try {
+                selection = Integer.parseInt(sauceChoice);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid selection");
+                continue;
+            }
+            Sauce selectedSauce = availableSauces[selection - 1];
+
+            if (sauces.contains(selectedSauce)) { // checking to see if the user already selected this sauce.
+                System.out.println("You've already selected that sauce.");
+                continue;
+            }
+
+            sauces.add(selectedSauce);
+
+            System.out.println(selectedSauce.name() + " added!");
+        }
+//        This marks the end of sauces
+
+//        Adding sides to the selection here
+
+        List<Side> sides = new ArrayList<>();
+
+        boolean addingSides = true;
+
+        while (addingSides) {
+            System.out.println("\n=== Sides ===");
+
+            Side[] availableSides = Side.values();
+
+            for (int i = 0; i < availableSides.length; i++) {
+                System.out.println((i+1) + ". " + availableSides[i].name());
+
+            }
+            System.out.println("0. Done");
+            System.out.println("Choose a side: ");
+
+            String sideChoice = read.nextLine();
+
+            if (sideChoice.equals("0")) {
+                addingSides = false;
+                continue;
+            }
+
+            int selection;
+
+            try {
+                selection = Integer.parseInt(sideChoice);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid selection");
+                continue;
+            }
+
+            if (selection < 1 || selection > availableSides.length) {
+                System.out.println("Please enter a valid selection");
+                continue;
+            }
+
+            Side selectedSide = availableSides[selection - 1];
+
+            if (sides.contains(selectedSide)) {
+                System.out.println("You've already selected that side");
+                continue;
+            }
+            sides.add(selectedSide);
+            System.out.println(selectedSide.name() + " added!");
+        }
+//        End of Sides.
 
 //        After the customer is done deciding, we will push their pizza order out.
         return new Pizza(
@@ -171,8 +271,8 @@ public class PizzaMenu {
                 crustType,
                 stuffedCrust,
                 toppings,
-                new ArrayList<Sauce>(),
-                new ArrayList<Side>()
+                sauces,
+                sides
         );
     }
 }
