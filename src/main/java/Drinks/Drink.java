@@ -25,7 +25,7 @@ public class Drink implements OrderItem {
 
     @Override
     public String getDescription() {
-        return size.name() + " " + flavor.name();
+        return size.getDisplayName() + " " + flavor.getDisplayName();
 
     }
 

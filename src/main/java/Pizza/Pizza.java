@@ -6,6 +6,7 @@ import Pizza.BaseOptions.Sauce;
 import Pizza.BaseOptions.Side;
 import Pizza.Toppings.ToppingCategory;
 import Pizza.Toppings.ToppingSelection;
+import Pizza.Toppings.Topping;
 import Ordering.OrderItem;
 
 import java.math.BigDecimal;
@@ -46,7 +47,34 @@ public class Pizza implements OrderItem {
         this.sauces = sauces == null ? new ArrayList<>() : new ArrayList<>(sauces);
         this.sides = sides == null ? new ArrayList<>() : new ArrayList<>(sides);
     } //IMPORTANT Added Ternary operator ? to check for a list. if returned null, it will make
-      // a new empty list.
+      // a new empty list. Left side is true, right side is false.
+
+    public void addTopping(ToppingSelection selection) {
+
+        if (selection == null) {
+            throw new IllegalArgumentException("Please specify a topping");
+        }
+
+        boolean alreadyExists = getToppings().stream()
+                .anyMatch(existing ->
+                        existing.getTopping() == selection.getTopping());
+//        .anyMatch allows us to find any existing matches within the selection. If there are, the if statement comes out
+//        true and will throw the exception.
+
+        if (alreadyExists) {
+            throw new IllegalArgumentException("Topping has already been added.");
+        }
+
+        toppings.add(selection);
+    }
+
+    public boolean removeTopping(Topping topping) {
+        if (topping == null) {
+            throw new IllegalArgumentException("Please specify a topping");
+        }
+        return toppings.removeIf(selection -> selection.getTopping() == topping);
+    } //removeIf allows us to remove matching items in the selection.
+
 
 
 //    Getters below
@@ -59,11 +87,11 @@ public class Pizza implements OrderItem {
 
         StringBuilder description = new StringBuilder(); // making a stringbuilder to print out the lists.
 
-        description.append(size.name()) // sizing added to the order list.
+        description.append(size.getDisplayName()) // sizing added to the order list.
                 .append(" Pizza\n");
 
         description.append("Crust: ") // this will check for crust type and add to the list to print
-                .append(crustType.name())
+                .append(crustType.getDisplayName())
                 .append("\n");
 
         if (stuffedCrust) { // checking for stuffed crust
@@ -75,7 +103,7 @@ public class Pizza implements OrderItem {
                 .filter(selection ->
                         selection.getTopping().getCategory() == ToppingCategory.REGULAR)
                 .map(selection -> {
-                    String name = selection.getTopping().name();
+                    String name = selection.getTopping().getDisplayName();
                     if (selection.getQuantity() > 1) {
                         name += " x " + selection.getQuantity();
                     }
@@ -92,7 +120,7 @@ public class Pizza implements OrderItem {
                 .filter(selection ->
                         selection.getTopping().getCategory() != ToppingCategory.REGULAR)
                 .map(selection -> {
-                    String name = selection.getTopping().name();
+                    String name = selection.getTopping().getDisplayName();
 
                     if (selection.getQuantity() > 1) {
                         name += " x " + selection.getQuantity(); //This is to show how many portions if the quantity is more than 1

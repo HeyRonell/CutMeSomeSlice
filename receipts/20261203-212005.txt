@@ -1,0 +1,17 @@
+CutMeSomeSlice
+------------------------
+
+MEDIUM Pizza
+Crust: THICK
+Stuffed Crust
+Regular Toppings: None
+Premium Toppings: SAUSAGE x 4
+Sauces: Alfredo, Pesto
+Sides: Parmesan, Red Pepper
+
+Price: $17.00
+
+------------------------
+Your total is: $17.00
+------------------------
+Thank you for your order!
