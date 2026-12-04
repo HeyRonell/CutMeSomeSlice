@@ -1,0 +1,10 @@
+CutMeSomeSlice
+------------------------
+
+MEDIUM Garlic Knots
+Price: $2.50
+
+------------------------
+Your total is: $2.50
+------------------------
+Thank you for your order!

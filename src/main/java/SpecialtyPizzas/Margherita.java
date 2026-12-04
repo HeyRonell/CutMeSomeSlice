@@ -22,13 +22,17 @@ public class Margherita extends Pizza {
                 size,
                 crustType,
                 stuffedCrust,
-                List.of(new ToppingSelection(Topping.MOZZARELLA, 1),
-                        new ToppingSelection(Topping.TOMATOES, 1),
-                        new ToppingSelection(Topping.BASIL, 1)),
+                toppings,
                 sauces,
                 sides);
-//        List.of() allows us to create a default topping selection.
+    }
 
-
+    public static List<ToppingSelection> defaultToppings() {
+        //        List.of() allows us to create a default topping selection.
+        return List.of(
+                new ToppingSelection(Topping.MOZZARELLA, 1),
+                new ToppingSelection(Topping.TOMATOES, 1),
+                new ToppingSelection(Topping.BASIL, 1)
+        );
     }
 }

@@ -1,3 +1,4 @@
+
 package Menus;
 
 import Pizza.BaseOptions.CrustType;
@@ -7,19 +8,48 @@ import Pizza.BaseOptions.Side;
 import Pizza.Pizza;
 import Pizza.Toppings.Topping;
 import Pizza.Toppings.ToppingSelection;
+import SpecialtyPizzas.Margherita;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-
-import static Pizza.BaseOptions.PizzaSize.*;
 
 public class PizzaMenu {
 
     public Pizza displayMenu(Scanner read) {
 
-//        Having the user choose pizza size
+        // Having the user choose pizza size
+        PizzaSize size = choosePizzaSize(read);
+
+        // Having the user choose crust type
+        CrustType crustType = chooseCrustType(read);
+
+        // Having the user choose if they want stuffed crust
+        boolean stuffedCrust = chooseStuffedCrust(read);
+
+        // Adding toppings onto the pizza
+        List<ToppingSelection> toppings =
+                chooseToppings(read, new ArrayList<>());
+
+        // Adding sauce selection
+        List<Sauce> sauces = chooseSauces(read);
+
+        // Adding sides to the selection
+        List<Side> sides = chooseSides(read);
+
+        // Creating the completed pizza
+        return new Pizza(
+                size,
+                crustType,
+                stuffedCrust,
+                toppings,
+                sauces,
+                sides
+        );
+    }
+
+    // Pizza Size Method
+    private PizzaSize choosePizzaSize(Scanner read) {
         PizzaSize size = null;
 
         while (size == null) {
@@ -27,35 +57,40 @@ public class PizzaMenu {
             System.out.println("1. Personal - 8\"");
             System.out.println("2. Medium - 12\"");
             System.out.println("3. Large - 16\"");
-            System.out.println("What size would you like? ");
+            System.out.println("What size would you like?");
 
             String choice = read.nextLine();
 
             size = switch (choice) {
-                case "1" -> PERSONAL;
-                case "2" -> MEDIUM;
-                case "3" -> LARGE;
+                case "1" -> PizzaSize.PERSONAL;
+                case "2" -> PizzaSize.MEDIUM;
+                case "3" -> PizzaSize.LARGE;
                 default -> null;
             };
 
             if (size == null) {
-                System.out.println("Please enter a valid size");
+                System.out.println("Please enter a valid size.");
             }
         }
-//        Having the user choose crust type
+
+        return size;
+    }
+
+    // Crust Type Method
+    private CrustType chooseCrustType(Scanner read) {
         CrustType crustType = null;
 
         while (crustType == null) {
-            System.out.println("\n=== Crust Type ===");
+            System.out.println("=== Crust Type ===");
             System.out.println("1. Thin");
             System.out.println("2. Regular");
             System.out.println("3. Thick");
             System.out.println("4. Cauliflower");
-            System.out.println("Choose your crust: ");
+            System.out.println("What crust would you like?");
 
-            String crustChoice = read.nextLine();
+            String choice = read.nextLine();
 
-            crustType = switch (crustChoice) {
+            crustType = switch (choice) {
                 case "1" -> CrustType.THIN;
                 case "2" -> CrustType.REGULAR;
                 case "3" -> CrustType.THICK;
@@ -64,55 +99,67 @@ public class PizzaMenu {
             };
 
             if (crustType == null) {
-                System.out.println("Please enter a valid crust type");
+                System.out.println("Please enter a valid crust type.");
             }
         }
 
-//        Has the user choose if they want stuffed crust.
-        boolean stuffedCrust = false;
+        return crustType;
+    }
 
+    // Stuffed Crust Method
+    private boolean chooseStuffedCrust(Scanner read) {
         while (true) {
-            System.out.println("\nWould you like stuffed crust?");
-            System.out.println("1. Yes");
-            System.out.println("2. No");
-            System.out.println("Choose an option: ");
+            System.out.println("\nWould you like stuffed crust? Y/N");
+            String choice = read.nextLine().trim().toLowerCase();
 
-            String stuffedChoice = read.nextLine();
+            switch (choice) {
+                case "yes":
+                case "y":
+                    return true;
 
-            if (stuffedChoice.equals("1")) {
-                stuffedCrust = true;
-                break;
-            } else if (stuffedChoice.equals("2")) {
-                stuffedCrust = false;
-                break;
-            } else  {
-                System.out.println("Please enter a valid option");
+                case "no":
+                case "n":
+                    return false;
+
+                default:
+                    System.out.println("Please enter yes or no.");
             }
         }
+    }
 
-        // Adding toppings onto the pizza.
+    // Toppings Method
+    private List<ToppingSelection> chooseToppings(
+            Scanner read,
+            List<ToppingSelection> initialToppings) {
 
-        List<ToppingSelection> toppings = new ArrayList<>();
+        List<ToppingSelection> toppings =
+                new ArrayList<>(initialToppings);
+
         List<Topping> selectedToppings = new ArrayList<>();
+
+        // Track toppings already included in the pizza
+        for (ToppingSelection selection : toppings) {
+            selectedToppings.add(selection.getTopping());
+        }
 
         boolean addingToppings = true;
 
         while (addingToppings) {
-            System.out.println("\n=== Toppings ===");
-
             Topping[] availableToppings = Topping.values();
+
+            System.out.println("\n=== Toppings ===");
 
             for (int i = 0; i < availableToppings.length; i++) {
                 Topping topping = availableToppings[i];
 
                 System.out.println(
                         (i + 1) + ". " + topping.name()
-                        + " (" + topping.getCategory() + ")"
+                                + " (" + topping.getCategory() + ")"
                 );
             }
 
             System.out.println("0. Done");
-            System.out.println("Choose a topping: ");
+            System.out.println("Choose a topping:");
 
             String toppingChoice = read.nextLine();
 
@@ -126,21 +173,21 @@ public class PizzaMenu {
             try {
                 selection = Integer.parseInt(toppingChoice);
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid selection");
+                System.out.println("Please enter a valid selection.");
                 continue;
             }
+
             if (selection < 1 || selection > availableToppings.length) {
-                System.out.println("Please enter a valid selection");
+                System.out.println("Please enter a valid selection.");
                 continue;
             }
+
             Topping selectedTopping = availableToppings[selection - 1];
 
             if (selectedToppings.contains(selectedTopping)) {
-                System.out.println("Please choose another topping");
+                System.out.println("Please choose another topping.");
                 continue;
             }
-
-            selectedToppings.add(selectedTopping);
 
             int extraPortions = -1;
 
@@ -151,45 +198,56 @@ public class PizzaMenu {
                     extraPortions = Integer.parseInt(read.nextLine());
 
                     if (extraPortions < 0) {
-                        System.out.println("Enter 0 or amount of extra portions");
+                        System.out.println(
+                                "Enter 0 or an amount of extra portions."
+                        );
                     }
                 } catch (NumberFormatException e) {
-                    System.out.println("Please enter a valid amount of extra portions");
+                    System.out.println(
+                            "Please enter a valid amount of extra portions."
+                    );
                 }
-
-                toppings.add(new ToppingSelection(
-                        selectedTopping,
-                        extraPortions + 1
-                ));
-
-                System.out.println(selectedTopping.name() + " added!");
             }
-        }
-//        This marks the end of the topping selection loop.
 
-//        Adding Sauce selection next.
+            toppings.add(new ToppingSelection(
+                    selectedTopping,
+                    extraPortions + 1
+            ));
+
+            selectedToppings.add(selectedTopping);
+
+            System.out.println(selectedTopping.name() + " added!");
+        }
+
+        return toppings;
+    }
+
+    // Sauces Method
+    private List<Sauce> chooseSauces(Scanner read) {
 
         List<Sauce> sauces = new ArrayList<>();
 
-        boolean addingSauce = true;
+        boolean addingSauces = true;
 
-        while (addingSauce) {
+        while (addingSauces) {
             System.out.println("\n=== Sauces ===");
 
-            Sauce[] availableSauces = Sauce.values(); // this retrieves all sauces in the enums.
+            Sauce[] availableSauces = Sauce.values();
 
             for (int i = 0; i < availableSauces.length; i++) {
-                System.out.println("Sauce " + availableSauces[i].name());
+                System.out.println(
+                        (i + 1) + ". "
+                                + availableSauces[i].getDisplayName()
+                );
             }
 
             System.out.println("0. Done");
-            System.out.println("Choose a sauce: ");
+            System.out.println("Choose a sauce:");
 
             String sauceChoice = read.nextLine();
 
-//            Now checking to see if the user is done selecting the sauce.
             if (sauceChoice.equals("0")) {
-                addingSauce = false;
+                addingSauces = false;
                 continue;
             }
 
@@ -198,39 +256,50 @@ public class PizzaMenu {
             try {
                 selection = Integer.parseInt(sauceChoice);
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid selection");
+                System.out.println("Please enter a valid selection.");
                 continue;
             }
+
+            if (selection < 1 || selection > availableSauces.length) {
+                System.out.println("Please enter a valid selection.");
+                continue;
+            }
+
             Sauce selectedSauce = availableSauces[selection - 1];
 
-            if (sauces.contains(selectedSauce)) { // checking to see if the user already selected this sauce.
+            if (sauces.contains(selectedSauce)) {
                 System.out.println("You've already selected that sauce.");
                 continue;
             }
 
             sauces.add(selectedSauce);
 
-            System.out.println(selectedSauce.name() + " added!");
+            System.out.println(selectedSauce.getDisplayName() + " added!");
         }
-//        This marks the end of sauces
 
-//        Adding sides to the selection here
+        return sauces;
+    }
+
+    // Sides Method
+    private List<Side> chooseSides(Scanner read) {
 
         List<Side> sides = new ArrayList<>();
 
         boolean addingSides = true;
 
         while (addingSides) {
-            System.out.println("\n=== Sides ===");
-
             Side[] availableSides = Side.values();
 
-            for (int i = 0; i < availableSides.length; i++) {
-                System.out.println((i+1) + ". " + availableSides[i].name());
+            System.out.println("\n=== Sides ===");
 
+            for (int i = 0; i < availableSides.length; i++) {
+                System.out.println(
+                        (i + 1) + ". " + availableSides[i].getDisplayName()
+                );
             }
+
             System.out.println("0. Done");
-            System.out.println("Choose a side: ");
+            System.out.println("Choose a side:");
 
             String sideChoice = read.nextLine();
 
@@ -244,34 +313,51 @@ public class PizzaMenu {
             try {
                 selection = Integer.parseInt(sideChoice);
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid selection");
+                System.out.println("Please enter a valid selection.");
                 continue;
             }
 
             if (selection < 1 || selection > availableSides.length) {
-                System.out.println("Please enter a valid selection");
+                System.out.println("Please enter a valid selection.");
                 continue;
             }
 
             Side selectedSide = availableSides[selection - 1];
 
             if (sides.contains(selectedSide)) {
-                System.out.println("You've already selected that side");
+                System.out.println("You've already selected that side.");
                 continue;
             }
-            sides.add(selectedSide);
-            System.out.println(selectedSide.name() + " added!");
-        }
-//        End of Sides.
 
-//        After the customer is done deciding, we will push their pizza order out.
-        return new Pizza(
-                size,
-                crustType,
-                stuffedCrust,
-                toppings,
-                sauces,
-                sides
-        );
+            sides.add(selectedSide);
+
+            System.out.println(selectedSide.getDisplayName() + " added!");
+        }
+
+        return sides;
     }
+
+//        Method to allow us to create a new specialty pizza with default toppings in mind.
+//    public Pizza createSpecialtyPizza(Scanner read) {
+//
+//        PizzaSize size = choosePizzaSize(read);
+//        CrustType crustType = chooseCrustType(read);
+//        boolean stuffedCrust = chooseStuffedCrust(read);
+//
+//        List<ToppingSelection> toppings =
+//                chooseToppings(read, Margherita.defaultToppings());
+//
+//        List<Sauce> sauces = chooseSauces(read);
+//        List<Side> sides = chooseSides(read);
+//
+//        return new Margherita(
+//                size,
+//                crustType,
+//                stuffedCrust,
+//                toppings,
+//                sauces,
+//                sides
+//        );
+//    }
+
 }

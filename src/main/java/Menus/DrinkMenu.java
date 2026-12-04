@@ -64,6 +64,11 @@ public class DrinkMenu {
                 continue;
             }
 
+            if (selection < 1 || selection > availableFlavors.length) {
+                System.out.println("Please input a valid number.");
+                continue;
+            }
+
             flavor = availableFlavors[selection - 1];
 
         }
