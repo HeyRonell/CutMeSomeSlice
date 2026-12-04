@@ -48,7 +48,7 @@ public class DrinkMenu {
             Flavors[] availableFlavors = Flavors.values(); // retrieve all flavor enums
 
             for (int i = 0; i < availableFlavors.length; i++) {
-                System.out.println((i + 1) + ". " + availableFlavors[i].name());
+                System.out.println((i + 1) + ". " + availableFlavors[i].getDisplayName());
             }
 
             System.out.println("Choose your beverage flavor: ");
