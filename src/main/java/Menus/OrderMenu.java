@@ -23,25 +23,27 @@ public class OrderMenu {
         do {
             System.out.println("\n=== ORDER MENU ===");
             System.out.println("1. Add Pizza");
-            System.out.println("2. Add Drink");
-            System.out.println("3. Add Garlic Knots");
-            System.out.println("4. Checkout");
-            System.out.println("5. Cancel Order");
+            System.out.println("2. Add Specialty Pizza");
+            System.out.println("3. Add Drink");
+            System.out.println("4. Add Garlic Knots");
+            System.out.println("5. Checkout");
+            System.out.println("6. Cancel Order");
             System.out.print("Choose an option: ");
 
             String choice = read.nextLine();
 
             switch (choice) {
                 case "1" -> addPizza(order, read);
-                case "2" -> addDrink(order, read);
-                case "3" -> addKnots(order, read);
-                case "4" -> {
+                case "2" -> {}
+                case "3" -> addDrink(order, read);
+                case "4" -> addKnots(order, read);
+                case "5" -> {
                     checkout(order, read);
                     if (order.getStatus() == OrderStatus.COMPLETED) {
                         ordering = false;
                     }
                 }
-                case "5" -> {
+                case "6" -> {
                     order.cancel();
                     ordering = false;
                     System.out.println("Order has been cancelled.");
