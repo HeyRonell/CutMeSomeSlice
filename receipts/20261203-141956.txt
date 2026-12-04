@@ -1,0 +1,10 @@
+CutMeSomeSlice
+------------------------
+
+LARGE LEMON_TIME
+Price: $3.00
+
+------------------------
+Your total is: 3.00
+------------------------
+Thank you for your order!

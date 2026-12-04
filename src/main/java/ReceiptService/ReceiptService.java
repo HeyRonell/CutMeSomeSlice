@@ -1,5 +1,5 @@
 
-package com.CMSS;
+package ReceiptService;
 
 import Ordering.Order;
 import Ordering.OrderDescriptionFormatter;
@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -33,11 +32,11 @@ public class ReceiptService {
             );
         }
 
-        Path directory = Paths.get("receipts");
+        Path directory = Path.of("receipts");
         Files.createDirectories(directory);
 
         DateTimeFormatter dateFormatter =
-                DateTimeFormatter.ofPattern("yyyyMMdd-hhmmss");
+                DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
         String filename =
                 LocalDateTime.now().format(dateFormatter) + ".txt";
@@ -53,15 +52,21 @@ public class ReceiptService {
             writer.newLine();
             writer.write("------------------------");
             writer.newLine();
+            writer.newLine();
 
             for (OrderItem item : order.getItems()) {
                 writer.write(formatter.formatItem(item));
+                writer.newLine();
                 writer.newLine();
             }
 
             writer.write("------------------------");
             writer.newLine();
-            writer.write("Your total is: " + order.getTotal());
+            writer.write("Your total is: $" + order.getTotal());
+            writer.newLine();
+            writer.write("------------------------");
+            writer.newLine();
+            writer.write("Thank you for your order!");
         }
 
         return receiptPath;

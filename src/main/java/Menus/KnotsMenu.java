@@ -1,7 +1,7 @@
 package Menus;
 
 import GarlicKnots.GarlicKnots;
-import GarlicKnots.KnotsSize;
+import GarlicKnots.GarlicKnotsSize;
 
 import java.util.Scanner;
 
@@ -9,7 +9,7 @@ public class KnotsMenu {
 
     public GarlicKnots displayMenu(Scanner read) {
 
-        KnotsSize size = null;
+        GarlicKnotsSize size = null;
 
         while (size == null) {
             System.out.println("\n=== Garlic Knots Menu ===");
@@ -21,9 +21,9 @@ public class KnotsMenu {
             String choice = read.nextLine();
 
             size = switch (choice) {
-                case "1" -> KnotsSize.SMALL;
-                case "2" -> KnotsSize.MEDIUM;
-                case "3" -> KnotsSize.LARGE;
+                case "1" -> GarlicKnotsSize.SMALL;
+                case "2" -> GarlicKnotsSize.MEDIUM;
+                case "3" -> GarlicKnotsSize.LARGE;
                 default -> null;
             };
 

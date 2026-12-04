@@ -1,0 +1,19 @@
+CutMeSomeSlice
+------------------------
+
+MEDIUM Pizza
+Crust: THICK
+Regular Toppings: SPINACH x 4
+Premium Toppings: CHICKEN x 14, PEPPERONI x 6
+Sauces: ALFREDO, PESTO
+Sides: RED_PEPPER, PARMESAN
+
+Price: $34.00
+
+LARGEKnotted up
+Price: $3.50
+
+------------------------
+Your total is: 37.50
+------------------------
+Thank you for your order!

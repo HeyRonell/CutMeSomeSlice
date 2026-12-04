@@ -108,7 +108,7 @@ public class Pizza implements OrderItem {
 
 //        Creating a sauce list below.
         String sauceDescription = sauces.stream()
-                .map(Sauce::name)// only converting the enum to the name so Lambda logic is not needed here.
+                .map(Sauce::getDisplayName)// only converting the enum to the name so Lambda logic is not needed here.
                 .collect(Collectors.joining(", "));
 
         description.append("Sauces: ")
@@ -117,7 +117,7 @@ public class Pizza implements OrderItem {
 
 //        Creating a sides list below.
         String sideDescription = sides.stream()
-                .map(Side::name)
+                .map(Side::getDisplayName)
                 .collect(Collectors.joining(", "));
 
         description.append("Sides: ")
