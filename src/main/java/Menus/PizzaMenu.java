@@ -52,12 +52,33 @@ public class PizzaMenu {
     private PizzaSize choosePizzaSize(Scanner read) {
         PizzaSize size = null;
 
+        System.out.println(" _________________________\n" +
+                "(=========================)\n" +
+                        " \\ o  o  .  .  .  o  o  ./\n" +
+                        "  \\ .  o        .  o  o /\n" +
+                        "   \\ o  .  .  .     o  /\n" +
+                        "    \\ o        .  O  O/\n" +
+                        "     \\ o        .  O /\n" +
+                        "      \\       o  O  /\n" +
+                        "       \\ O  O  .  ./\n" +
+                        "        \\       . /\n" +
+                        "         \\ O     /\n" +
+                        "          \\ o   /\n" +
+                        "           \\ . /\n" +
+                        "            \\ /\n" +
+                        "             V\n" +
+                        "\n");
+
         while (size == null) {
-            System.out.println("=== Pizza Size ===");
-            System.out.println("1. Personal - 8\"");
-            System.out.println("2. Medium - 12\"");
-            System.out.println("3. Large - 16\"");
-            System.out.println("What size would you like?");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                 PIZZA SIZE                  |");
+            System.out.println(" +=============================================+");
+            System.out.println("   [1]  Personal        $8.50");
+            System.out.println("   [2]  Medium          $12.00");
+            System.out.println("   [3]  Large           $16.50");
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> What size would you like? ");
 
             String choice = read.nextLine();
 
@@ -81,12 +102,16 @@ public class PizzaMenu {
         CrustType crustType = null;
 
         while (crustType == null) {
-            System.out.println("=== Crust Type ===");
-            System.out.println("1. Thin");
-            System.out.println("2. Regular");
-            System.out.println("3. Thick");
-            System.out.println("4. Cauliflower");
-            System.out.println("What crust would you like?");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                 CRUST TYPE                  |");
+            System.out.println(" +=============================================+");
+            System.out.println("   [1]  Thin");
+            System.out.println("   [2]  Regular");
+            System.out.println("   [3]  Thick");
+            System.out.println("   [4]  Cauliflower");
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> What crust would you like? ");
 
             String choice = read.nextLine();
 
@@ -109,7 +134,12 @@ public class PizzaMenu {
     // Stuffed Crust Method
     private boolean chooseStuffedCrust(Scanner read) {
         while (true) {
-            System.out.println("\nWould you like stuffed crust? Y/N");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                STUFFED CRUST                |");
+            System.out.println(" +=============================================+");
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> Would you like stuffed crust? (Y/N) ");
             String choice = read.nextLine().trim().toLowerCase();
 
             switch (choice) {
@@ -147,7 +177,10 @@ public class PizzaMenu {
         while (addingToppings) {
             Topping[] availableToppings = Topping.values();
 
-            System.out.println("\n=== Toppings ===");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                  TOPPINGS                   |");
+            System.out.println(" +=============================================+");
 
             for (int i = 0; i < availableToppings.length; i++) {
                 Topping topping = availableToppings[i];
@@ -192,7 +225,8 @@ public class PizzaMenu {
             int extraPortions = -1;
 
             while (extraPortions < 0) {
-                System.out.println("How many extra portions?");
+                System.out.println(" -----------------------------------------------");
+                System.out.print(" >> How many extra portions? (0 for none) ");
 
                 try {
                     extraPortions = Integer.parseInt(read.nextLine());
@@ -230,7 +264,10 @@ public class PizzaMenu {
         boolean addingSauces = true;
 
         while (addingSauces) {
-            System.out.println("\n=== Sauces ===");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                   SAUCES                    |");
+            System.out.println(" +=============================================+");
 
             Sauce[] availableSauces = Sauce.values();
 
@@ -241,8 +278,9 @@ public class PizzaMenu {
                 );
             }
 
-            System.out.println("0. Done");
-            System.out.println("Choose a sauce:");
+            System.out.println("   [0]  Done");
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> Choose a sauce: ");
 
             String sauceChoice = read.nextLine();
 
@@ -290,7 +328,10 @@ public class PizzaMenu {
         while (addingSides) {
             Side[] availableSides = Side.values();
 
-            System.out.println("\n=== Sides ===");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                    SIDES                    |");
+            System.out.println(" +=============================================+");
 
             for (int i = 0; i < availableSides.length; i++) {
                 System.out.println(
@@ -298,8 +339,9 @@ public class PizzaMenu {
                 );
             }
 
-            System.out.println("0. Done");
-            System.out.println("Choose a side:");
+            System.out.println("   [0]  Done");
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> Choose a side: ");
 
             String sideChoice = read.nextLine();
 

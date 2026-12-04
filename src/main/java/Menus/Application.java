@@ -9,15 +9,30 @@ public class Application {
         Scanner read = new Scanner(System.in);
         boolean running;
 
-        System.out.println("================================");
-        System.out.println(" Welcome to CutMeSomeSlice!");
-        System.out.println("================================");
+        System.out.println("""
+     +=============================================+
+     |                                             |
+     |      #####   ##     ##   #####    #####     |
+     |     ##       ###   ###  ##       ##         |
+     |     ##       ## # # ##   ####     ####      |
+     |     ##       ##  #  ##      ##       ##     |
+     |      #####   ##     ##  #####    #####      |
+     |                                             |
+     |              ~ CutMeSomeSlice ~             |
+     |                                             |
+     +=============================================+
+    """);
 
+        System.out.println("Welcome in!");
         do {
-            System.out.println("\n=== MAIN MENU ===");
-            System.out.println("1. New Order");
-            System.out.println("2. Exit");
-            System.out.print("Choose an option: ");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                  MAIN MENU                  |");
+            System.out.println(" +=============================================+");
+            System.out.println("   [1]  New Order");
+            System.out.println("   [2]  Exit");
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> Choose an option: ");
 
             String choice = read.nextLine();
 
@@ -28,7 +43,10 @@ public class Application {
                     orderMenu.displayMenu(order, read);
                 }
                 case "2" -> {
-                    System.out.println("Thanks for visiting CutMeSomeSlice!");
+                    System.out.println();
+                    System.out.println(" +=============================================+");
+                    System.out.println("        Thanks for visiting CutMeSomeSlice!");
+                    System.out.println(" +=============================================+");
                 }
                 default -> System.out.println("Invalid choice. Try again.");
             }

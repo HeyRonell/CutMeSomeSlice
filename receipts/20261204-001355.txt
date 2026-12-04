@@ -1,0 +1,10 @@
+CutMeSomeSlice
+------------------------
+
+Large Garlic Knots
+Price: $3.50
+
+------------------------
+Your total is: $3.50
+------------------------
+Thank you for your order!

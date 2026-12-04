@@ -11,12 +11,25 @@ public class KnotsMenu {
 
         GarlicKnotsSize size = null;
 
+        System.out.println("""
+       .-~~~~-.   .-~~~~-.
+      /  .--.  \\ /  .--.  \\
+     |  (    )  X  (    )  |
+      \\  '--'  / \\  '--'  /
+       '-.    /   \\    .-'
+          '--'-----'--'
+    """);
+
         while (size == null) {
-            System.out.println("\n=== Garlic Knots Menu ===");
-            System.out.println("1. Small");
-            System.out.println("2. Medium");
-            System.out.println("3. Large");
-            System.out.println("Choose a serving size: ");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                GARLIC KNOTS                 |");
+            System.out.println(" +=============================================+");
+            System.out.println("   [1]  Small    $1.50");
+            System.out.println("   [2]  Medium   $2.50");
+            System.out.println("   [3]  Large    $3.50");
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> Choose a serving size: ");
 
             String choice = read.nextLine();
 

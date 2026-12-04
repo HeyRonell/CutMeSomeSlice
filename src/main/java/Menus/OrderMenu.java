@@ -21,13 +21,19 @@ public class OrderMenu {
     public void displayMenu(Order order, Scanner read) {
         boolean ordering = true;
         do {
-            System.out.println("\n=== ORDER MENU ===");
-            System.out.println("1. Add Pizza");
-            System.out.println("2. Add Drink");
-            System.out.println("3. Add Garlic Knots");
-            System.out.println("4. Checkout");
-            System.out.println("5. Cancel Order");
-            System.out.print("Choose an option: ");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                 ORDER MENU                  |");
+            System.out.println(" +=============================================+");
+            System.out.println("   [1]  Add Pizza");
+            System.out.println("   [2]  Add Drink");
+            System.out.println("   [3]  Add Garlic Knots");
+            System.out.println("   [4]  Checkout");
+            System.out.println("   [5]  Cancel Order");
+            System.out.println("   Items in order: " + order.getItems().size()
+                    + "   |   Total: $" + order.getTotal());
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> Choose an option: ");
 
             String choice = read.nextLine();
 
@@ -95,7 +101,10 @@ public class OrderMenu {
     }
 
     private void displayOrderSummary(Order order) {
-        System.out.println("\n===== Order Summary =====");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                ORDER SUMMARY                |");
+            System.out.println(" +=============================================+");
 
         List<OrderItem>  items = order.getItems();
         OrderDescriptionFormatter formatter = new OrderDescriptionFormatter();
@@ -123,12 +132,18 @@ public class OrderMenu {
 
         displayOrderSummary(order);
 
-        System.out.println("Would you like to complete this order? Y/N");
+        System.out.println(" -----------------------------------------------");
+        System.out.print(" >> Would you like to complete this order? (Y/N) ");
         String confirmation = read.nextLine().trim();
 
         if (confirmation.equalsIgnoreCase("Y")) {
             order.complete(); //changes our status to be complete
-            System.out.println("Order has been completed. Thank you for your purchase!");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |               ORDER COMPLETE                |");
+            System.out.println(" +=============================================+");
+            System.out.println("         Thank you for your purchase!");
+            System.out.println(" +=============================================+");
 
             try {
                 Path receiptPath = receiptService.createReceipt(order);

@@ -1,0 +1,17 @@
+CutMeSomeSlice
+------------------------
+
+Large Pizza
+Crust: Regular
+Stuffed Crust
+Regular Toppings: None
+Premium Toppings: Pepperoni, Ham x 3
+Sauces: Alfredo, Pesto
+Sides: Parmesan, Red Pepper
+
+Price: $25.50
+
+------------------------
+Your total is: $25.50
+------------------------
+Thank you for your order!

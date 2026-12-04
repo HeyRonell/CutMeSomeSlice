@@ -15,11 +15,33 @@ public class DrinkMenu {
 //        Have the user choose Drink Size
         DrinkSize size = null;
 
+        System.out.println("""
+                  ||
+                  ||
+        __________||_________
+       (_____________________)
+       | o    .    O    .   o|
+       | .   O    o    .   . |
+       |~~~~~~~~~~~~~~~~~~~~~|
+       |     C  M  S  S      |
+       |~~~~~~~~~~~~~~~~~~~~~|
+       | o   .   O   .  o    |
+       \\|  .   o    .   O  |/
+        \\__________________/
+
+           Grab a Drink!
+        """);
+
         while (size == null) {
-            System.out.println("=== Drink Menu ===");
-            System.out.println("1. Small");
-            System.out.println("2. Medium");
-            System.out.println("3. Large");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |                 DRINK SIZE                  |");
+            System.out.println(" +=============================================+");
+            System.out.println("   [1]  Small    $2.00");
+            System.out.println("   [2]  Medium   $2.50");
+            System.out.println("   [3]  Large    $3.00");
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> Choose a size: ");
 
             String choice  = read.nextLine();
 
@@ -43,7 +65,10 @@ public class DrinkMenu {
         boolean addingFlavor = true;
 
         while (flavor == null) {
-            System.out.println("==== Flavor Selection ====");
+            System.out.println();
+            System.out.println(" +=============================================+");
+            System.out.println(" |              FLAVOR SELECTION               |");
+            System.out.println(" +=============================================+");
 
             Flavors[] availableFlavors = Flavors.values(); // retrieve all flavor enums
 
@@ -51,7 +76,8 @@ public class DrinkMenu {
                 System.out.println((i + 1) + ". " + availableFlavors[i].getDisplayName());
             }
 
-            System.out.println("Choose your beverage flavor: ");
+            System.out.println(" -----------------------------------------------");
+            System.out.print(" >> Choose your beverage flavor: ");
 
             String flavorChoice = read.nextLine();
 
