@@ -153,7 +153,7 @@ public class PizzaMenu {
                 Topping topping = availableToppings[i];
 
                 System.out.println(
-                        (i + 1) + ". " + topping.name()
+                        (i + 1) + ". " + topping.getDisplayName()
                                 + " (" + topping.getCategory() + ")"
                 );
             }
@@ -216,7 +216,7 @@ public class PizzaMenu {
 
             selectedToppings.add(selectedTopping);
 
-            System.out.println(selectedTopping.name() + " added!");
+            System.out.println(selectedTopping.getDisplayName() + " added!");
         }
 
         return toppings;

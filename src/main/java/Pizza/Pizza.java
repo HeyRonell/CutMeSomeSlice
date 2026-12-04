@@ -87,11 +87,11 @@ public class Pizza implements OrderItem {
 
         StringBuilder description = new StringBuilder(); // making a stringbuilder to print out the lists.
 
-        description.append(size.name()) // sizing added to the order list.
+        description.append(size.getDisplayName()) // sizing added to the order list.
                 .append(" Pizza\n");
 
         description.append("Crust: ") // this will check for crust type and add to the list to print
-                .append(crustType.name())
+                .append(crustType.getDisplayName())
                 .append("\n");
 
         if (stuffedCrust) { // checking for stuffed crust
@@ -103,7 +103,7 @@ public class Pizza implements OrderItem {
                 .filter(selection ->
                         selection.getTopping().getCategory() == ToppingCategory.REGULAR)
                 .map(selection -> {
-                    String name = selection.getTopping().name();
+                    String name = selection.getTopping().getDisplayName();
                     if (selection.getQuantity() > 1) {
                         name += " x " + selection.getQuantity();
                     }
@@ -120,7 +120,7 @@ public class Pizza implements OrderItem {
                 .filter(selection ->
                         selection.getTopping().getCategory() != ToppingCategory.REGULAR)
                 .map(selection -> {
-                    String name = selection.getTopping().name();
+                    String name = selection.getTopping().getDisplayName();
 
                     if (selection.getQuantity() > 1) {
                         name += " x " + selection.getQuantity(); //This is to show how many portions if the quantity is more than 1
