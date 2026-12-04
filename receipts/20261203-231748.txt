@@ -1,0 +1,23 @@
+CutMeSomeSlice
+------------------------
+
+Personal Pizza
+Crust: Thin
+Stuffed Crust
+Regular Toppings: Bell Peppers x 3
+Premium Toppings: Pepperoni x 2, Mozzarella x 5
+Sauces: Alfredo, Pesto
+Sides: Red Pepper, Parmesan
+
+Price: $11.95
+
+Large Lemon Time
+Price: $3.00
+
+Medium Garlic Knots
+Price: $2.50
+
+------------------------
+Your total is: $17.45
+------------------------
+Thank you for your order!

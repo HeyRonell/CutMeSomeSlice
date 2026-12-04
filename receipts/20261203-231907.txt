@@ -1,0 +1,33 @@
+CutMeSomeSlice
+------------------------
+
+Personal Pizza
+Crust: Thin
+Stuffed Crust
+Regular Toppings: None
+Premium Toppings: Sausage x 3
+Sauces: Pesto
+Sides: Parmesan
+
+Price: $10.50
+
+Large Pizza
+Crust: Regular
+Stuffed Crust
+Regular Toppings: Bell Peppers x 5, Pineapple x 2
+Premium Toppings: Pepperoni x 15
+Sauces: Marinara
+Sides: Parmesan, Red Pepper
+
+Price: $40.50
+
+Large Root Beer
+Price: $3.00
+
+Medium Garlic Knots
+Price: $2.50
+
+------------------------
+Your total is: $56.50
+------------------------
+Thank you for your order!
