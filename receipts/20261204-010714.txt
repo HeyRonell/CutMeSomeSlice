@@ -1,0 +1,32 @@
+CutMeSomeSlice
+------------------------
+
+Medium Pizza
+Crust: Regular
+Stuffed Crust
+Regular Toppings: Olives x 3, Spinach x 3, Basil x 4
+Premium Toppings: Pepperoni x 3, Sausage x 3
+Sauces: Alfredo, Pesto
+Sides: Parmesan, Red Pepper
+
+Price: $20.00
+
+Medium Lemon Time
+Price: $2.50
+
+Small Garlic Knots
+Price: $1.50
+
+Personal Pizza
+Crust: Thin
+Regular Toppings: None
+Premium Toppings: None
+Sauces: None
+Sides: None
+
+Price: $8.50
+
+------------------------
+Your total is: $32.50
+------------------------
+Thank you for your order!
