@@ -1,0 +1,23 @@
+CutMeSomeSlice
+------------------------
+
+Medium Pizza
+Crust: Regular
+Stuffed Crust
+Regular Toppings: None
+Premium Toppings: Pepperoni, Ham
+Sauces: None
+Sides: None
+
+Price: $16.00
+
+Medium Lemon Time
+Price: $2.50
+
+Large Garlic Knots
+Price: $3.50
+
+------------------------
+Your total is: $22.00
+------------------------
+Thank you for your order!
