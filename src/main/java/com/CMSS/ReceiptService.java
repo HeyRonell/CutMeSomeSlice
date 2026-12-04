@@ -1,5 +1,5 @@
 
-package ReceiptService;
+package com.CMSS;
 
 import Ordering.Order;
 import Ordering.OrderDescriptionFormatter;
