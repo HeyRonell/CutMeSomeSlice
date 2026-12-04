@@ -1,0 +1,22 @@
+CutMeSomeSlice
+------------------------
+
+Medium Pizza
+Crust: Regular
+Regular Toppings: None
+Premium Toppings: Pepperoni x 4
+Sauces: Alfredo, Pesto
+Sides: Parmesan, Red Pepper
+
+Price: $17.00
+
+Medium Root Beer
+Price: $2.50
+
+Large Garlic Knots
+Price: $3.50
+
+------------------------
+Your total is: $23.00
+------------------------
+Thank you for your order!
